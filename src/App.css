@@ -1,0 +1,738 @@
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+:root{
+  --bg:#f3f3f3;
+  --dark:#54595F;
+  --muted:#f7f7f7;
+  --accent:#2b7cff;
+  --card:#ffffff;
+  --glass: rgba(255,255,255,0.06);
+}
+
+/* BODY */
+body{
+  background:var(--bg);
+  color: #222;
+  -webkit-font-smoothing:antialiased;
+}
+.section{
+  display:flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 100px;
+  
+}
+/* NAVBAR (top) */
+.nave {
+  position: fixed;
+  top:0;
+  left:260px;           /* matches sidebar width */
+  right:0;
+  height:72px;
+  background: linear-gradient(180deg, var(--dark), #4f5458);
+  color: white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 0 20px;
+  z-index: 40;
+  border-bottom: 1px solid rgba(0,0,0,0.2);
+  transition: left .25s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+#heding{
+  font-size: 42px;
+  font-weight:600;
+  letter-spacing: -1px;
+  display:inline-block;
+  margin-left: 6px;
+  text-decoration: none;
+  color: #22cc25;
+}
+
+/* adjust when sidebar is collapsed via class on body? We handle via media & sidebar classes */
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+/* right side */
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+/* search */
+.search-wrap {
+  display:flex;
+  align-items:center;
+}
+#search{
+  padding:8px 18px;
+  border-radius:999px;
+  border: none;
+  outline:none;
+  min-width:240px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(18,20,22,0.06);
+  font-size:14px;
+}
+
+/* avatar */
+.avatar-link { display:inline-block; }
+.img{
+  height:46px;
+  width:46px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid #2b7cff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  cursor:pointer;
+}
+
+/* SIDEBAR */
+.Sidebar {
+    height: 100vh;
+    overflow-y: scroll;     /* scrolling ON */
+    overflow-x: hidden;     
+    scrollbar-width: none;  /* Firefox hide */
+}
+
+.Sidebar::-webkit-scrollbar {
+    display: none;          /* Chrome/Safari hide */
+}
+
+.Sidebar.collapsed {
+  width:72px;
+}
+
+/* top area */
+.sidebar-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:12px;
+}
+.brand{
+  font-size:22px;
+  font-weight:700;
+  color:#fff;
+  letter-spacing:.6px;
+  text-decoration: none;
+}
+
+/* collapse button */
+.collapse-btn{
+  background: rgba(255,255,255,0.06);
+  border: none;
+  color: #fff;
+  padding:8px;
+  border-radius:8px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* nav menu */
+.sidebar-menu{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:6px;
+}
+
+.side{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  border-radius:10px;
+  color:#d9d9d9;
+  text-decoration:none;
+  font-size:16px;
+  transition: all .18s ease;
+}
+
+.side:hover{
+  background: rgba(255,255,255,0.06);
+  color:#fff;
+  transform: translateX(6px);
+}
+
+.side .nav-icon{
+  font-size:20px;
+  min-width:22px;
+  color:#e6e6e6;
+}
+
+/* active link style */
+.side.active{
+  background: rgba(43,124,255,0.12);
+  color: var(--accent);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.side.active .nav-icon { color: var(--accent); }
+
+/* When sidebar collapsed: hide text, shrink padding */
+.Sidebar.collapsed .brand{ display:none; }
+.Sidebar.collapsed .side span{ display:none; }
+.Sidebar.collapsed .side{ justify-content:center; padding:10px; }
+.Sidebar.collapsed .sidebar-footer{ display:none; }
+
+/* MAIN CONTENT area (with top offset) */
+.content{
+  margin-left:260px;
+  margin-top:72px;
+  padding:28px;
+  min-height: calc(100vh - 72px);
+  transition: margin-left .25s ease;
+}
+
+/* if sidebar collapsed, shift content left */
+.Sidebar.collapsed ~ .content,
+.Sidebar.collapsed + .content {
+  margin-left: 72px;
+}
+
+/* Page + cards */
+.page h2{
+  font-size:22px;
+  margin-bottom:14px;
+}
+.card{
+  background: var(--card);
+  padding:18px;
+  border-radius:12px;
+  box-shadow: 0 6px 18px rgba(15,15,15,0.06);
+}
+.cardform{
+  background: var(--card);
+  padding:18px;
+  border-radius:12px;
+  box-shadow: 0 6px 18px rgba(15,15,15,0.06);
+  width: 500px;
+}
+
+/* grid */
+.panel-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap:16px;
+  margin-top:12px;
+}
+
+/* stats */
+.stat-card{
+  background: linear-gradient(180deg,#fff,#fbfbfb);
+  padding:16px;
+  border-radius:12px;
+  box-shadow: 0 6px 14px rgba(10,10,10,0.04);
+}
+.stat-number{
+  font-size:20px;
+  font-weight:700;
+  margin-top:8px;
+}
+
+/* simple table */
+.simple-table{
+  width:100%;
+  border-collapse:collapse;
+}
+.simple-table th, .simple-table td{
+  padding:10px 12px;
+  text-align:left;
+  border-bottom:1px solid #eee;
+  border-left:1px solid #eee;
+}
+
+/* form */
+.simple-form label{
+  display:block;
+  margin-bottom:12px;
+  font-size:14px;
+  color:#333;
+}
+.simple-form input, .simple-form textarea{
+  width:100%;
+  padding:8px 12px;
+  border-radius:8px;
+  border:1px solid #e6e6e6;
+  margin-top:6px;
+  resize:vertical;
+}
+.btn{
+  background:var(--accent);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+}
+
+/* footer area in sidebar */
+.sidebar-footer{
+  text-align:center;
+  padding:12px;
+  font-size:12px;
+  color:rgba(255,255,255,0.7);
+}
+
+/* small spacing utilities */
+.mt{ margin-top:16px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px){
+  #search{ min-width:160px; }
+  #heding{ font-size:36px; }
+}
+
+@media (max-width: 700px){
+  .Sidebar{
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    position: fixed;
+    z-index: 60;
+  }
+
+  .Sidebar.open {
+    transform: translateX(0);
+  }
+
+  .nave {
+    left: 0;
+  }
+
+  .content{
+    margin-left: 0;
+    margin-top: 72px;
+    padding: 14px;
+  }
+
+  .nav-right #search {
+    display:none;
+  }
+
+  .img{
+    height:40px;
+    width:40px;
+    border-width:2px;
+  }
+}
+/* ------------------------------
+   NAVBAR FIX (Top)
+--------------------------------*/
+.nave {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 60px;
+  width: 100%;
+  background: #3a3f44;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 1000;
+}
+
+/* ↓ ताकि content navbar के नीचे ना चिपके */
+body {
+  padding-top: 60px;
+}
+
+/* ------------------------------
+   SIDEBAR FIX (Left)
+--------------------------------*/
+.Sidebar {
+  position: fixed;
+  top: 60px;               /* navbar height के बराबर */
+  left: 0;
+  width: 230px;
+  height: calc(100vh - 60px);
+  background: #2f353a;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 10px;
+  z-index: 900;
+  transition: width 0.3s ease;
+}
+
+/* When collapsed */
+.Sidebar.collapsed {
+  width: 70px;
+}
+
+.Sidebar.collapsed .side span {
+  display: none;  /* text hide in collapsed mode */
+}
+
+/* ------------------------------
+   MENU ITEMS
+--------------------------------*/
+.side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin: 6px 0;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+/* ------------------------------
+   CONTENT AREA FIX
+--------------------------------*/
+.content {
+  margin-left: 230px;      /* sidebar width */
+  padding: 20px;
+  margin-top: 10px;
+  transition: margin-left 0.3s ease;
+}
+
+.Sidebar.collapsed + .content {
+  margin-left: 70px;
+}
+
+/* ------------------------------
+   NAV-LEFT / RIGHT
+--------------------------------*/
+#heding {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.search-wrap input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  width: 220px;
+}
+
+.img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Adds space between all items */
+}
+
+.sidebar-menu .menu-item {
+  margin-bottom: 0; /* Remove internal spacing if you use gap */
+}
+.noti-link {
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.noti-icon {
+  cursor: pointer;
+  font-size: 22px;
+  color: #ffffff;
+  transition: 0.2s ease;
+}
+
+.noti-icon:hover {
+  color: #2b7cff;
+}
+.nave {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+/* Logo styling */
+.logo {
+  height: 55px;        /* adjust size */
+  width: auto;         /* keeps correct aspect ratio */
+  object-fit: contain; /* clean fit */
+  display: block;
+  border-radius: 9px;
+}
+/* Search box wrapper */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: 0.3s;
+}
+
+/* Search Icon */
+.search-icon {
+  cursor: pointer;
+  color: #ffffff;
+  margin-right: 8px;
+}
+
+/* Hidden by default */
+.search-input {
+  width: 0;
+  opacity: 0;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+/* When active (clicked) */
+.search-container.active .search-input {
+  width: 180px;
+  opacity: 1;
+}
+
+.purchase-card {
+  width: 500px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px 35px;
+  border-radius: 16px;
+  box-shadow: 0px 8px 25px rgba(0,0,0,0.08);
+  animation: fadeIn 0.3s ease;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.purchase-form .input-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.purchase-form label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.purchase-form input,
+.purchase-form textarea,
+.purchase-form select {
+  padding: 12px 14px;
+  font-size: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.purchase-form textarea {
+  height: 90px;
+  resize: none;
+}
+
+.purchase-form input:focus,
+.purchase-form textarea:focus,
+.purchase-form select:focus {
+  border-color: #2979ff;
+  box-shadow: 0 0 0 3px rgba(41, 121, 255, 0.15);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: #2979ff;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.submit-btn1 {
+  width: 23%;
+  padding: 12px;
+  background: #000000;
+  color: rgb(255, 255, 255);
+  font-size: 26px;
+  font-weight: 500;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin: 3px;
+}
+.submit-btn2 {
+  width: 23%;
+  padding: 12px;
+  background: #000000;
+  color: rgb(251, 147, 0);
+  font-size: 25px;
+  font-weight: 500;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin: 3px;
+}
+.submit-btn3 {
+  width: 23%;
+  padding: 12px;
+  background: #e06b04;
+  color: rgb(255, 255, 255);
+  font-size: 25px;
+  font-weight: 500;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin: 3px;
+}
+
+.submit-btn:hover {
+  background: #1565d8;
+}
+/* .submit-btn1:hover {
+  background: #f9eada;
+}
+.submit-btn2:hover {
+  background: #6b0404;
+} */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.side.dropdown-parent {
+    display: flex;
+    justify-content: space-between;   /* left & right me spacing */
+    align-items: center;              /* vertically center */
+    padding: 10px 15px;
+}
+
+.side.dropdown-parent > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;                        /* icon + text gap */
+}
+/* SUCCESS MESSAGE */
+.success-msg {
+  padding: 10px;
+  background: #0f0;
+  color: #000;
+  font-weight: bold;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+/* ERROR TEXT */
+.error-text {
+  color: red;
+  font-size: 14px;
+  animation: fadeIn 0.4s ease;
+}
+
+/* SHAKE ANIMATION */
+.shake {
+  animation: shakeInput 0.3s ease-in-out;
+}
+
+@keyframes shakeInput {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(-5px); }
+  60% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+
+/* FADE-IN */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.noti-wrapper {
+  position: relative;
+}
+
+.noti-popup {
+  position: absolute;
+  right: 0;
+  top: 35px;
+  width: 220px;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  z-index: 999;
+  color: #000;
+}
+/* ===== COMMON ERP LAYOUT ===== */
+
+/* Desktop par Sidebar 250px jagah leta hai */
+.main-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f7fe;
+}
+
+.content-area {
+  flex-grow: 1;
+  margin-left: 250px; /* Sidebar width */
+  margin-top: 60px;  /* Navbar height */
+  padding: 25px;
+  transition: all 0.3s ease;
+  width: calc(100% - 250px);
+}
+
+/* Responsive: Jab screen 768px se choti ho (Mobile) */
+@media (max-width: 768px) {
+  .content-area {
+    margin-left: 0 !important;
+    width: 100%;
+    padding: 15px;
+  }
+  
+  /* Form cards ko mobile par full width karne ke liye */
+  .purchase-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 20px !important;
+  }
+}
+
+/* Common Card Style jo har page par achha lagega */
+.custom-card {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+
+/* Input/Select fix for all pages */
+.custom-input {
+  width: 100%;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid #e0e5f2;
+  margin-top: 5px;
+  outline: none;
+}
+
+.custom-input:focus {
+  border-color: #2b7cff;
+}
